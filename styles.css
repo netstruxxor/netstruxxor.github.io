@@ -25,7 +25,8 @@ kbd{font:600 .85em "Source Sans 3",sans-serif;border:1px solid #9fb3c3;border-bo
 .top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:72px}
 .brand{display:flex;align-items:center;gap:.6rem;color:#fff;font:700 1.45rem Poppins,sans-serif;text-decoration:none;margin-right:auto}
-.top ul{display:flex;align-items:center;gap:1.7rem;list-style:none;margin:0;padding:0}
+.top ul{display:flex;align-items:center;gap:1.35rem;list-style:none;margin:0;padding:0}
+.top nav a{white-space:nowrap;font-size:1.08rem}
 .top nav a:not(.btn){color:#dcebf6;text-decoration:none;padding:.4rem 0;border-bottom:3px solid transparent}
 .top nav a:not(.btn):hover,.top nav a[aria-current]{color:#fff;border-color:var(--teal)}
 .menu{display:none;font:600 1.05rem "Source Sans 3",sans-serif;color:#fff;background:none;border:1px solid #6d8aa3;border-radius:6px;padding:.45rem .9rem}
@@ -164,12 +165,14 @@ details p{margin:.6rem 0 .3rem}
 .foot a{color:#fff}
 .foot p:last-child{margin:0}
 
-@media (max-width:900px){
+@media (max-width:1240px){
 .menu{display:block}
-.js .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:.5rem 1.25rem 1.5rem;border-top:1px solid #2c4d6b}
+.js .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:.5rem 1.25rem 1.5rem;border-top:1px solid #2c4d6b;max-height:calc(100vh - 72px);overflow:auto}
 .js .top nav.open{display:block}
 .top ul{flex-direction:column;align-items:flex-start;gap:.7rem}
 html:not(.js) .top .wrap{flex-wrap:wrap}html:not(.js) .menu{display:none}
+}
+@media (max-width:900px){
 .sky{display:block;min-height:0;padding-top:2.8rem}
 .sky .say{padding-bottom:0}
 .ship{position:relative;right:auto;bottom:-10px;width:min(460px,96%);margin:.5rem -1.25rem 0 auto}
