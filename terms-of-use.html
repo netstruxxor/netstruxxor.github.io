@@ -1,29 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Terms of Use | Foksel</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use | Foksel</title>
+<meta name="description" content="Terms of Use for Foksel.">
+<link rel="canonical" href="https://netstruxxor.github.io/terms-of-use.html">
+<meta property="og:title" content="Terms of Use | Foksel">
+<meta property="og:description" content="Terms of Use for Foksel.">
+<meta property="og:image" content="https://netstruxxor.github.io/images/ad-health.png">
+<meta name="theme-color" content="#113252">
+<link rel="icon" href="images/foksel-icon.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-        <div class="logo">Foksel</div>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="products.html">Product Information</a>
-            <a href="documents.html">Documents</a>
-            <a href="download.html">Download</a>
-            <a href="license.html">Software License Agreement</a> 
-            <a href="terms-of-use.html">Terms of Use</a> 
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="screenshots.html">Screenshots</a>
-        </nav>
-    </header>
-
-<main>
-    <section class="section">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="images/foksel-icon.png" alt="" width="40" height="40">Foksel</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="products.html">Features</a></li><li><a href="screenshots.html">Screenshots</a></li><li><a href="documents.html">Tutorials</a></li><li><a href="download.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a class="btn small" href="download.html">Get Foksel</a></li></ul></nav>
+</div>
+</header>
+<main id="main">
+<section class="plain legal"><div class="wrap narrow">
+    
         <h1>Terms of Use</h1>
         <p><strong>Last updated:</strong> January 26, 2026</p>
 
@@ -45,7 +46,7 @@
             You agree to use the Service only in accordance with applicable laws, regulations, and your organization’s
             internal policies. You will not:
         </p>
-        <ul class="hero-points">
+        <ul>
             <li>Use the Service to violate privacy, security, or access control policies.</li>
             <li>Reverse engineer, decompile, or attempt to derive source code except where permitted by law.</li>
             <li>Use the Service to infringe intellectual property or other rights of any party.</li>
@@ -111,15 +112,22 @@
             Questions about these Terms may be directed to Netstruxxor LLC using the contact information provided in
             the Microsoft Store listing or on our website.
         </p>
-    </section>
+    
+</div></section>
 </main>
-
-<footer>
-    &copy; <span id="year"></span> Netstruxxor LLC. All rights reserved.
+<footer class="foot">
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 C180,4 330,4 520,30 S900,58 1100,30 S1350,8 1440,28 V60 H0 Z"/></svg>
+<div class="wrap">
+<p>Foksel is made by Netstruxxor LLC, a service-disabled veteran-owned business.</p>
+<ul>
+<li><a href="mailto:support@netstruxxor.com">support@netstruxxor.com</a></li>
+<li><a href="license.html">Software license</a></li>
+<li><a href="terms-of-use.html">Terms of use</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+</ul>
+<p>&copy; <span id="year">2026</span> Netstruxxor LLC</p>
+</div>
 </footer>
-
-<script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
