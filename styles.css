@@ -59,6 +59,15 @@ kbd{font:600 .85em "Source Sans 3",sans-serif;border:1px solid #9fb3c3;border-bo
 .line .btn{flex:none}
 .pane img{width:100%;border-radius:8px;border:1px solid #0a4a50}
 
+.bridge{background:var(--navy);color:#fff;padding:clamp(3rem,6vw,5.5rem) 0 clamp(2.5rem,5vw,4.5rem)}
+.bridge p{color:#dcebf6}.bridge a{color:#a9d6ff}
+.bridge .intro{max-width:760px;margin-bottom:2rem}
+.bridge .intro h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.bridge .wrap .shot img{width:100%;border-color:#3a5a76}
+.bridge .shot figcaption{color:#b7cbdb}
+.again{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin:clamp(2.5rem,5vw,4.5rem) 0 2rem}
+.bridge>.wrap>.flags{margin:0}
+
 .feature{padding:clamp(3rem,7vw,6rem) 0 0}
 .feature .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
 .feature .wrap>*{min-width:0}
@@ -165,7 +174,7 @@ html:not(.js) .top .wrap{flex-wrap:wrap}html:not(.js) .menu{display:none}
 .sky .say{padding-bottom:0}
 .ship{position:relative;right:auto;bottom:-10px;width:min(460px,96%);margin:.5rem -1.25rem 0 auto}
 .line{flex-direction:column;align-items:flex-start;gap:1.2rem}
-.feature .wrap,.home .feature:nth-of-type(odd) .wrap,.lesson,.plans,.trust{grid-template-columns:minmax(0,1fr)}
+.feature .wrap,.home .feature:nth-of-type(odd) .wrap,.again,.lesson,.plans,.trust{grid-template-columns:minmax(0,1fr)}
 .home .feature:nth-of-type(odd) .say{order:0}
 .see{position:static}
 .pager{flex-direction:column;gap:.8rem}.pager a:last-child{text-align:left}
