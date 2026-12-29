@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your servers ready | Foksel tutorials</title>
+<meta name="description" content="Turn on what Windows needs, open the right ports, and reach servers in other domains.">
+<link rel="canonical" href="https://netstruxxor.github.io/tutorials/get-your-servers-ready.html">
+<meta property="og:title" content="Get your servers ready | Foksel tutorials">
+<meta property="og:description" content="Turn on what Windows needs, open the right ports, and reach servers in other domains.">
+<meta property="og:image" content="https://netstruxxor.github.io/images/ad-health.png">
+<meta name="theme-color" content="#113252">
+<link rel="icon" href="../images/foksel-icon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../images/foksel-icon.png" alt="" width="40" height="40">Foksel</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../products.html">Features</a></li><li><a href="../screenshots.html">Screenshots</a></li><li><a href="../documents.html" aria-current=page>Tutorials</a></li><li><a href="../download.html">Pricing</a></li><li><a href="../about.html">About</a></li><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../license.html">Software License</a></li><li><a href="../terms-of-use.html">Terms of Use</a></li><li><a class="btn small" href="../download.html">Get Foksel</a></li></ul></nav>
+</div>
+</header>
+<main id="main">
+<article><section class="title"><div class="wrap"><p class="back"><a href="../documents.html">All tutorials</a></p><h1>Get your servers ready</h1><p>Turn on what Windows needs, open the right ports, and reach servers in other domains.</p><p class="flags"><span class="flag ad">FokselAD</span><span class="flag ops">FokselOPS</span><span class="flag pro">Foksel Pro</span><span>Free, with or without a subscription</span></p></div></section><div class="wrap lesson"><div class="do"><ol class="steps"><li>On the server, right-click <b>Start</b> and open PowerShell or Terminal as an administrator.</li><li>For Print manager, Firewall, Patch today, server checks and commands, turn on PowerShell remoting. Windows Server normally has it on already.<pre class="cmd"><code>Enable-PSRemoting -Force</code></pre></li><li>For Remote Desktop, turn it on and let it through the Windows firewall. Windows Server has it off until you do this.<pre class="cmd"><code>Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
+Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'</code></pre></li><li>Check how Windows labels the server's network.<pre class="cmd"><code>Get-NetConnectionProfile</code></pre>If it says <b>Public</b>, PowerShell remoting only answers PCs on the same subnet. To let your own network in, put its address range here:<pre class="cmd"><code>Set-NetFirewallRule -Name WINRM-HTTP-In-TCP-PUBLIC -RemoteAddress 10.20.0.0/16</code></pre></li><li>If there is a firewall between your PC and the server, open the ports in the table, from your PC to the server.</li><li>On your PC, test the connection. Use 3389 for Remote Desktop and 5985 for the rest.<pre class="cmd"><code>Test-NetConnection PRINT01.example.com -Port 5985</code></pre><b>TcpTestSucceeded : True</b> means Foksel can reach it.</li></ol><aside class="note"><h2>Good to know</h2><ul><li>Only open these ports to the PCs or networks that administrators use. Never open them to the internet.</li><li>Your account must be an administrator of the server, or have been given the rights.</li><li>Foksel changes none of these settings by itself.</li></ul></aside><aside class="note domains"><h2>For servers in another domain</h2><ul><li>Use its full name, such as <code>PRINT01.example.com</code>, not just <code>PRINT01</code>. The full name is also called the FQDN. Windows only looks up short names in your own domain.</li><li>If the full name isn't found, ask whoever runs DNS to add a conditional forwarder to the other domain. Check it with <code>Resolve-DnsName PRINT01.example.com</code>.</li><li>Set up that server the same way. Group policies in your domain don't reach servers in another one, so create the policy there too.</li><li>Firewalls between two domains are common. Open the ports in the table between the two networks.</li><li>Sign in with an account that administers that server, written as <code>DOMAIN\name</code>. Your own account usually has no rights there.</li><li>If the domains don't trust each other, or you use an IP address, Windows may refuse to send your sign-in. If you know the server is yours, run this on your PC as an administrator:<pre class="cmd"><code>Set-Item WSMan:\localhost\Client\TrustedHosts -Value 'PRINT01.example.com' -Concatenate</code></pre></li></ul></aside><p class="print"><button type="button" class="btn quiet" data-print>Print this guide</button></p></div><div class="see"><h2>Ports each tool uses</h2><div class="scroll"><table class="matrix ports"><thead><tr><th scope="col">For</th><th scope="col">Port on the server</th></tr></thead><tbody><tr><th scope="row">Remote Desktop sessions</th><td>TCP 3389</td></tr><tr><th scope="row">Print manager, Firewall, Patch today, server checks and commands</th><td>TCP 5985, or 5986 if you set up HTTPS</td></tr><tr><th scope="row">Linux servers</th><td>TCP 22</td></tr><tr><th scope="row">Folder permissions</th><td>TCP 445</td></tr><tr><th scope="row">Domain controllers, for the directory tools</th><td>TCP and UDP 53, 88, 389 and 464. TCP 135, 445, 3268 and 49152 to 65535.</td></tr></tbody></table></div><h2>Set it on many servers at once</h2><p>Use a group policy instead of doing each server by hand. In FokselAD or Foksel Pro, open <b>Group Policy</b>, choose <b>Create policy...</b>, link it to the OU your servers are in, and choose <b>Create and edit settings</b>. Then, under Computer Configuration, Policies:</p><ul><li>For Remote Desktop, go to Administrative Templates, Windows Components, Remote Desktop Services, Remote Desktop Session Host, Connections. Enable <b>Allow users to connect remotely by using Remote Desktop Services</b>.</li><li>For PowerShell remoting, go to Administrative Templates, Windows Components, Windows Remote Management (WinRM), WinRM Service. Enable <b>Allow remote server management through WinRM</b>.</li><li>For the firewall, go to Windows Settings, Security Settings, Windows Defender Firewall with Advanced Security, Inbound Rules. Add the predefined rules <b>Remote Desktop</b> and <b>Windows Remote Management</b>.</li></ul><p>Try it on one test server first.</p></div></div><nav class="wrap pager" aria-label="Other tutorials"><a href="watch-for-expiring-certificates.html">Previous: Catch certificates before they expire</a><a href="connect-to-servers.html">Next: Connect to several servers</a></nav></article>
+</main>
+<footer class="foot">
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 C180,4 330,4 520,30 S900,58 1100,30 S1350,8 1440,28 V60 H0 Z"/></svg>
+<div class="wrap">
+<p>Foksel is made by Netstruxxor LLC, a service-disabled veteran-owned business.</p>
+<ul>
+<li><a href="mailto:support@netstruxxor.com">support@netstruxxor.com</a></li>
+<li><a href="../license.html">Software License</a></li>
+<li><a href="../terms-of-use.html">Terms of Use</a></li>
+<li><a href="../privacy.html">Privacy Policy</a></li>
+</ul>
+<p>&copy; <span id="year">2026</span> Netstruxxor LLC</p>
+</div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>
